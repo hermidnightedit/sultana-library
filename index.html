@@ -38,6 +38,7 @@ button{background:none;border:0;cursor:pointer}
 .iconbtn svg{width:20px;height:20px}
 h2.h{font:600 24px/1.15 var(--serif);margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 h2.h small{font:500 12px var(--sans);color:var(--muted)}
+.grp{font:700 26px/1.5 var(--ar);color:var(--accent);text-align:right;margin:-4px 0 4px}
 .hello{font:600 30px/1.1 var(--serif)}
 .hello+p{color:var(--muted);margin-top:4px}
 /* hero continue card */
@@ -139,7 +140,7 @@ nav.tabs button.on{color:var(--accent)}
 {
 // ---------- settings you may change ----------
 const GROUP = "Sultana Baytul Qur'an Linnisaai";
-const GROUP_AR = "";                       // the group's name in Arabic, shown under the title
+const GROUP_AR = "سلطانة بيت القرآن للنساء";                       // the group's name in Arabic, shown under the title
 const COLORS = ["#121830", "#5B2333", "#1F3B3A", "#3A2E5C", "#4A3B1F"]; // book cover colours, in shelf order
 // ----------------------------------------------
 
@@ -209,7 +210,7 @@ async function load() {
 }
 
 function header() {
-  return `<div class="top"><div class="brand"><i><img src="icon-192.png" alt=""></i><div>Sultana Library<small>${esc(GROUP)}${GROUP_AR ? " · " + '<span class="ar" lang="ar">' + esc(GROUP_AR) + "</span>" : ""}</small></div></div>
+  return `<div class="top"><div class="brand"><i><img src="icon-192.png" alt=""></i><div>Sultana Library<small>${esc(GROUP)}</small></div></div>
   <button class="iconbtn" id="share" aria-label="Shiriki app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button></div>`;
 }
 function bindShare(title, url) {
@@ -227,7 +228,7 @@ function home() {
   const next = lastIt || items[0];
   const pct = n => { const c = n.c.items.length; const d = n.c.items.filter(i => done[n.c.id + "/" + i.id]).length; return c ? Math.round(d / c * 100) : 0; };
   main.innerHTML = header() + `
-  <p class="hello">Assalamu alaykum</p><p>Masomo yetu ya Qur'an na darsa za Zoom, mahali pamoja.</p>
+  ${GROUP_AR ? `<p class="grp" lang="ar" dir="rtl">${esc(GROUP_AR)}</p>` : ""}<p class="hello">Assalamu alaykum</p><p>Masomo yetu ya Qur'an na darsa za Zoom, mahali pamoja.</p>
   ${next ? `<button class="hero" data-open="${esc(next.key)}">${pattern}
     <span class="k">${lastIt ? "Endelea kusoma" : "Anza kusoma"}</span>
     <b>${esc(next.title)}</b><span class="s">${esc(next.c.title)}${next.subtitle ? " · " + esc(next.subtitle) : ""}</span>
