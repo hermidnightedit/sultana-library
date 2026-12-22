@@ -8,12 +8,12 @@ summaries of the Sultana Baytul Qur'an Linnisaai Zoom lessons.
 ## Add a new summary
 
 1. Open the folder for the series in `content/`:
-   - `content/al-daa-wal-dawaa/` for the book lessons
-   - `content/ayah-of-the-week/` for Tadabbur, Ayah of the week
+   - `content/al-daa-wal-dawaa/` for the book Al-Daa wal-Dawaa (numbered lessons)
+   - `content/ayah-of-the-week/` for Tadabbur, the Ayah of the week (not a book: one ayah we reflect on each week)
 2. Tap **Add file → Create new file**.
 3. Name it like the others, for example `04-sehemu-ya-nne.md`
    (for Ayah of the week: `2027-01-05-al-baqarah-286.md`).
-4. Copy the lines from `content/_TEMPLATE.md`, fill in the top part, and paste the summary under it.
+4. Copy the lines from `content/_TEMPLATE.md` (book lesson) or `content/_TEMPLATE-ayah.md` (Ayah of the week), fill in the top part, and paste the summary under it.
 5. Tap **Commit changes**.
 
 In about a minute the app is updated, and readers see it marked **Mpya** the next time they open it.
@@ -42,9 +42,10 @@ date: 2027-01-05          (year-month-day; Ayah of the week is sorted by this)
 Lines written only in Arabic become a verse box automatically. Emojis at the
 start of WhatsApp lines are removed so the page stays clean.
 
-## Add a new series (another book)
+## Add a new subject
 
 Make a new folder in `content/`, copy `_collection.json` from another folder into it and change the title, Arabic title and description.
+Use `"kind": "book"` for a book studied lesson by lesson (sorted by `number`), or `"kind": "tadabbur"` for a topic like Ayah of the week (sorted by `date`, newest first). `order` sets its place on the home page.
 
 ## Who can change the app
 

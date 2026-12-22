@@ -60,7 +60,7 @@ h2.h small{font:500 12px var(--sans);color:var(--muted)}
 .book svg.pat,.chead svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.1}
 .book>span{position:relative}
 .book .new{background:var(--gold);color:var(--navy)}
-.book::after{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:rgba(0,0,0,.25)}
+.book.kitabu::after{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:rgba(0,0,0,.25)}
 /* list rows */
 .list{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:start;width:100%}
@@ -227,20 +227,20 @@ function home() {
   const next = lastIt || items[0];
   const pct = n => { const c = n.c.items.length; const d = n.c.items.filter(i => done[n.c.id + "/" + i.id]).length; return c ? Math.round(d / c * 100) : 0; };
   main.innerHTML = header() + `
-  <p class="hello">Assalamu alaykum</p><p>Muhtasari wa darsa zetu, mahali pamoja.</p>
+  <p class="hello">Assalamu alaykum</p><p>Masomo yetu ya Qur'an na darsa za Zoom, mahali pamoja.</p>
   ${next ? `<button class="hero" data-open="${esc(next.key)}">${pattern}
     <span class="k">${lastIt ? "Endelea kusoma" : "Anza kusoma"}</span>
     <b>${esc(next.title)}</b><span class="s">${esc(next.c.title)}${next.subtitle ? " · " + esc(next.subtitle) : ""}</span>
     <span class="bar2"><i style="width:${pct(next)}%"></i></span>
     <span class="go">Fungua →</span></button>` : ""}
   ${fresh.length ? `<h2 class="h">Mpya <small>${fresh.length} hujasoma</small></h2><div class="list">${fresh.slice(0, 4).map(rowHtml).join("")}</div>` : ""}
-  <h2 class="h">Rafu ya vitabu <small>${lib.collections.length} sehemu</small></h2>
+  <h2 class="h">Masomo yetu <small>${lib.collections.length} masomo</small></h2>
   <div class="shelf">${lib.collections.map((c, ci) => {
     const nNew = c.items.filter(i => isNew({ key: c.id + "/" + i.id })).length;
-    return `<button class="book" data-col="${esc(c.id)}" style="background:${colorOf(ci)}">${pattern}
-      <span class="cnt ${nNew ? "new" : ""}">${nNew ? nNew + " mpya" : c.items.length + (c.items.length === 1 ? " somo" : " masomo")}</span>
+    return `<button class="book ${c.kind === "book" ? "kitabu" : ""}" data-col="${esc(c.id)}" style="background:${colorOf(ci)}">${pattern}
+      <span class="cnt ${nNew ? "new" : ""}">${nNew ? nNew + " mpya" : c.items.length + (c.kind === "book" ? " sehemu" : (c.items.length === 1 ? " aya" : " aya"))}</span>
       <span class="arT" lang="ar">${esc(c.arabic || "")}</span>
-      <span><b>${esc(c.title)}</b><small>${esc(c.author || "")}</small></span></button>`;
+      <span><b>${esc(c.title)}</b><small>${esc(c.kind === "book" ? "Kitabu · " + (c.author || "") : (c.author || ""))}</small></span></button>`;
   }).join("")}</div>`;
   bind(); bindShare("Sultana Library");
 }
@@ -258,7 +258,7 @@ function collection(id) {
   const items = all().filter(i => i.c.id === id);
   main.innerHTML = `<button class="back" data-go="">← Maktaba</button>
   <div class="chead" style="background:${colorOf(ci)}">${pattern}<div style="position:relative"><div class="arT" lang="ar">${esc(c.arabic || "")}</div><h1>${esc(c.title)}</h1><p>${esc([c.author, c.description].filter(Boolean).join(" · "))}</p></div></div>
-  ${items.length ? `<div class="list">${items.map(rowHtml).join("")}</div>` : `<div class="empty">Bado hakuna somo hapa. Masomo mapya yataonekana hapa yakiwekwa, in shaa Allah.</div>`}`;
+  ${items.length ? `<div class="list">${items.map(rowHtml).join("")}</div>` : `<div class="empty">${c.kind === "book" ? "Bado hakuna sehemu hapa. Sehemu mpya zitaonekana hapa zikiwekwa, in shaa Allah." : "Bado hakuna aya hapa. Aya ya wiki itaonekana hapa ikiwekwa, in shaa Allah."}</div>`}`;
   bind(); scrollTo(0, 0);
 }
 

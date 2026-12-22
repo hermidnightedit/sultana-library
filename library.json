@@ -1,14 +1,26 @@
 {
-  "updated": "2026-12-22T08:27:58.024Z",
+  "updated": "2026-12-22T08:36:21.945Z",
   "collections": [
+    {
+      "id": "ayah-of-the-week",
+      "title": "Ayah of the week",
+      "arabic": "آية الأسبوع",
+      "kind": "tadabbur",
+      "author": "Tadabbur ya Qur'an",
+      "description": "Kila wiki tunachagua aya moja na kuitafakari pamoja.",
+      "order": 1,
+      "sort": "date",
+      "items": []
+    },
     {
       "id": "al-daa-wal-dawaa",
       "title": "Al-Daa wal-Dawaa",
       "arabic": "الداء والدواء",
       "author": "Imam Ibn al-Qayyim al-Jawziyyah",
       "description": "Muhtasari wa darsa zetu za Zoom, sehemu kwa sehemu.",
-      "order": 1,
+      "order": 2,
       "sort": "number",
+      "kind": "book",
       "items": [
         {
           "id": "01-sehemu-ya-kwanza",
@@ -41,16 +53,6 @@
           "preview": "Muhtasari wa darsa (kurasa 17–21)."
         }
       ]
-    },
-    {
-      "id": "ayah-of-the-week",
-      "title": "Ayah of the week",
-      "arabic": "آية الأسبوع",
-      "author": "Tadabbur",
-      "description": "Tadabbur ya aya moja kila wiki.",
-      "order": 2,
-      "sort": "date",
-      "items": []
     }
   ]
 }
