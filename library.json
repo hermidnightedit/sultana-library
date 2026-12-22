@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T08:36:21.945Z",
+  "updated": "2026-12-22T09:35:19.785Z",
   "collections": [
     {
       "id": "ayah-of-the-week",
@@ -10,7 +10,18 @@
       "description": "Kila wiki tunachagua aya moja na kuitafakari pamoja.",
       "order": 1,
       "sort": "date",
-      "items": []
+      "items": [
+        {
+          "id": "2026-12-22-al-hashr-59-18",
+          "file": "content/ayah-of-the-week/2026-12-22-al-hashr-59-18.md",
+          "title": "Al-Hashr 59:18",
+          "subtitle": "Jitathmini kabla ya siku ya kukutana na Allah",
+          "number": 1,
+          "date": "2026-12-22",
+          "teacher": "",
+          "preview": "Darsa la wiki ya kwanza.* Mada: Jitathmini kabla ya siku ya kukutana na Allah. Aya: Surah Al-Hashr, 59:18."
+        }
+      ]
     },
     {
       "id": "al-daa-wal-dawaa",

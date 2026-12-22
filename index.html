@@ -272,7 +272,7 @@ async function reader(key) {
   main.innerHTML = `<div class="rbar"><button data-go="c/${esc(it.c.id)}" aria-label="Rudi">←</button><span class="t">${esc(it.title)}</span>
     <button id="fm" aria-label="Punguza maandishi">A−</button><button id="fp" aria-label="Ongeza maandishi">A+</button>
     <button id="share" aria-label="Shiriki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><i class="rprog" id="rp"></i></div>
-  <article><p class="kick">${esc(it.c.title)}${it.number != null ? " · Somo " + esc(it.number) : ""}${it.date ? " · " + esc(fmtDate(it.date)) : ""}</p><h1>${esc(it.title)}</h1>${it.subtitle ? `<p class="sub">${esc(it.subtitle)}</p>` : ""}<div id="body"><p class="loading">Inapakia…</p></div>
+  <article><p class="kick">${esc(it.c.title)}${it.number != null ? (it.c.kind === "book" ? " · Sehemu " : " · Wiki ") + esc(it.number) : ""}${it.date ? " · " + esc(fmtDate(it.date)) : ""}</p><h1>${esc(it.title)}</h1>${it.subtitle ? `<p class="sub">${esc(it.subtitle)}</p>` : ""}<div id="body"><p class="loading">Inapakia…</p></div>
   <button class="donebtn ${done[key] ? "on" : ""}" id="done">${done[key] ? "✓ Nimesoma" : "Weka alama: nimesoma"}</button>
   <div class="pn"><button ${pv ? `data-open="${esc(pv.key)}"` : "disabled"}><small>← Iliyotangulia</small><b>${pv ? esc(pv.title) : ""}</b></button><button class="nx" ${nx ? `data-open="${esc(nx.key)}"` : "disabled"}><small>Inayofuata →</small><b>${nx ? esc(nx.title) : ""}</b></button></div></article>`;
   bind(); scrollTo(0, 0);
