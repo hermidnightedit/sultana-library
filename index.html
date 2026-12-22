@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121830">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sultana Library">
+<meta name="description" content="Maktaba ya muhtasari wa darsa za Sultana Baytul Qur'an Linnisaai: Al-Daa wal-Dawaa na Ayah of the week.">
+<title>Sultana Library</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7EF;--card:#FFFDF9;--text:#1B2036;--muted:#6E6A5E;--faint:#A39C8C;--line:#E8DFCE;--navy:#121830;--gold:#C9A464;--accent:#8A6F3A;--verse:#F4ECDD;--ok:#5E7A50;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--ar:Amiri,'Noto Naskh Arabic',serif;--fs:18px;
+  --shadow:0 10px 24px -16px rgba(18,24,48,.35)}
+[data-theme=dark]{--bg:#0E1222;--card:#161B30;--text:#EEE8DC;--muted:#A9A290;--faint:#6F6A5E;--line:#262C45;--accent:#D4B172;--gold:#D4B172;--verse:#1D2440;--ok:#9BBE88;--shadow:0 10px 24px -16px rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.ar{font-family:var(--ar);font-size:1.18em;line-height:1.8}
+#main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 16px}
+.brand{display:flex;align-items:center;gap:10px;font:600 21px/1.1 var(--serif)}
+.brand i{width:38px;height:38px;border-radius:11px;background:var(--navy);display:grid;place-items:center;flex:none}
+.brand i img{width:38px;height:38px;border-radius:11px}
+.brand small{display:block;font:500 10px/1.3 var(--sans);letter-spacing:.06em;color:var(--muted);margin-top:2px}
+.iconbtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);background:var(--card);flex:none}
+.iconbtn svg{width:20px;height:20px}
+h2.h{font:600 24px/1.15 var(--serif);margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+h2.h small{font:500 12px var(--sans);color:var(--muted)}
+.hello{font:600 30px/1.1 var(--serif)}
+.hello+p{color:var(--muted);margin-top:4px}
+/* hero continue card */
+.hero{margin-top:16px;background:var(--navy);border:1px solid transparent;color:#F4EEE1;border-radius:22px;padding:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);text-align:start;width:100%;display:block}
+.hero svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.13}
+.hero>*{position:relative}
+.hero .k{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.hero b{display:block;font:600 26px/1.15 var(--serif);margin:6px 0 4px}
+.hero span.s{color:#C9C3B4;font-size:14px;display:block}
+.hero .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--gold);color:var(--navy);font-weight:600;border-radius:12px;padding:10px 16px;font-size:14px}
+.bar2{height:5px;background:rgba(255,255,255,.15);border-radius:9px;margin-top:14px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--gold);border-radius:9px}
+/* shelf */
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.book{border-radius:18px;padding:16px 14px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;text-align:start;color:#F4EEE1;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.book .arT{font:700 30px/1.3 var(--ar);direction:rtl;text-align:right;color:var(--gold)}
+.book b{font:600 20px/1.1 var(--serif);display:block}
+.book small{display:block;font-size:12px;color:#D9D2C2;margin-top:4px}
+.book .cnt{align-self:flex-start;font-size:11px;font-weight:600;background:rgba(255,255,255,.14);border-radius:99px;padding:3px 9px}
+.book svg.pat,.chead svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.1}
+.book>span{position:relative}
+.book .new{background:var(--gold);color:var(--navy)}
+.book::after{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:rgba(0,0,0,.25)}
+/* list rows */
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:start;width:100%}
+.row .n{width:46px;height:46px;border-radius:12px;background:var(--verse);color:var(--accent);display:grid;place-items:center;font:700 20px var(--serif)}
+.row.done .n{background:var(--ok);color:#fff}
+.row b{display:block;font:600 18px/1.2 var(--serif)}
+.row small{display:block;color:var(--muted);font-size:13px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row .tag{font-size:10.5px;font-weight:600;background:var(--gold);color:var(--navy);border-radius:99px;padding:2px 8px}
+.row .chev{color:var(--faint);font-size:20px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+/* collection header */
+.chead{border-radius:22px;padding:22px 18px;color:#F4EEE1;position:relative;overflow:hidden;margin-bottom:14px}
+.chead .arT{font:700 40px/1.3 var(--ar);direction:rtl;text-align:right;color:var(--gold)}
+.chead h1{font:600 32px/1.05 var(--serif);margin-top:6px}
+.chead p{color:#D9D2C2;font-size:14px;margin-top:6px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:500;margin-bottom:12px;min-height:40px}
+/* reader */
+.rbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:calc(-14px - env(safe-area-inset-top)) -16px 0;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:flex;align-items:center;gap:4px}
+.rbar .t{flex:1;font:600 16px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:6px}
+.rbar button{min-width:42px;height:42px;border-radius:10px;color:var(--muted);font-weight:600}
+.rbar button svg{width:20px;height:20px}
+.rprog{height:3px;position:absolute;left:0;bottom:-1px;background:var(--gold);width:0}
+article{font-size:var(--fs);line-height:1.75;padding-top:22px}
+article .kick{color:var(--accent);font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+article h1{font:600 clamp(30px,8vw,40px)/1.08 var(--serif);margin:6px 0 6px}
+article .sub{color:var(--muted);font-size:.9em;margin-bottom:20px}
+article h3{font:600 1.35em/1.25 var(--serif);color:var(--accent);margin:1.6em 0 .45em;padding-top:.8em;border-top:1px solid var(--line)}
+article p{margin:0 0 .85em}
+article ul,article ol{margin:0 0 1em;padding-inline-start:1.3em}
+article li{margin:.3em 0}
+article li::marker{color:var(--accent);font-weight:700}
+.arb{direction:rtl;text-align:center;font:400 1.5em/2 var(--ar);background:var(--verse);border-radius:16px;padding:14px 16px;margin:.4em 0 .9em;border:1px solid var(--line)}
+.key{border-inline-start:3px solid var(--gold);background:var(--card);padding:12px 16px;border-radius:0 14px 14px 0;margin:0 0 1em;font-weight:500;font-family:var(--serif);font-size:1.12em;line-height:1.5}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.pn button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;min-height:64px;text-align:start}
+.pn button small{display:block;color:var(--muted);font-size:12px}
+.pn button b{font:600 16px var(--serif)}
+.pn .nx{text-align:end}
+.pn button[disabled]{visibility:hidden}
+.donebtn{margin-top:18px;width:100%;border-radius:14px;padding:14px;font-weight:600;background:var(--navy);color:#F4EEE1}
+[data-theme=dark] .hero{background:#1A2140;border-color:#2C355A}
+[data-theme=dark] .donebtn{background:var(--gold);color:var(--navy)}
+.donebtn.on{background:var(--ok);color:#fff}
+/* search */
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:14px}
+.search input{flex:1;border:0;background:none;font-size:16px;padding:12px 0;outline:none}
+mark{background:color-mix(in srgb,var(--gold) 40%,transparent);color:inherit;border-radius:3px}
+/* settings */
+.set{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px}
+.set>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set>div:last-child{border:0}
+.seg{display:flex;background:var(--verse);border-radius:10px;padding:3px}
+.seg button{padding:7px 12px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.note{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6}
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font-size:11px;font-weight:500;color:var(--faint)}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#F4EEE1;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;display:none;max-width:90vw;box-shadow:var(--shadow)}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.row,.book,.hero{transition:transform .15s}.row:active,.book:active,.hero:active{transform:scale(.985)}}
+</style>
+</head>
+<body>
+<div id="main"><p class="loading">Inafungua maktaba…</p></div>
+<nav class="tabs" id="tabs">
+  <button data-go="" id="t-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Nyumbani</button>
+  <button data-go="search" id="t-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Tafuta</button>
+  <button data-go="settings" id="t-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Mipangilio</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+// ---------- settings you may change ----------
+const GROUP = "Sultana Baytul Qur'an Linnisaai";
+const GROUP_AR = "";                       // the group's name in Arabic, shown under the title
+const COLORS = ["#121830", "#5B2333", "#1F3B3A", "#3A2E5C", "#4A3B1F"]; // book cover colours, in shelf order
+// ----------------------------------------------
+
+const $ = id => document.getElementById(id);
+const main = $("main");
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("sl:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("sl:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+let lib = null, fs = store.get("fs", 18), done = store.get("done", {}), seen = store.get("seen", null), cache = {};
+const theme = store.get("theme", "auto");
+applyTheme(theme);
+document.documentElement.style.setProperty("--fs", fs + "px");
+
+function applyTheme(t) {
+  const dark = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => applyTheme(store.get("theme", "auto")));
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const AR = "\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF";
+const arRun = new RegExp("[" + AR + "](?:[" + AR + "\\s،؛.]*[" + AR + "])?", "g");
+const isAr = l => (l.match(new RegExp("[" + AR + "]", "g")) || []).length > 3 && !/[A-Za-z]/.test(l);
+const inl = s => esc(s).replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>").replace(arRun, m => '<span class="ar" lang="ar" dir="rtl">' + m + "</span>");
+const stripEmoji = l => l.replace(/^[\s\u2060\u200b]*(?:[\u2700-\u27BF\u2600-\u26FF\u{1F300}-\u{1FAFF}\uFE0F\u200d]\s*)+/u, "");
+
+// Summary text to HTML: # heading, - bullet, 1. numbered, > key message, *bold*, Arabic-only lines become verse boxes.
+function render(text) {
+  const out = []; let list = null;
+  const close = () => { if (list) { out.push("</" + list + ">"); list = null; } };
+  for (const raw of String(text || "").split(/\r?\n/)) {
+    const l = stripEmoji(raw).trim(); let m;
+    if (!l) { close(); continue; }
+    if ((m = l.match(/^#+\s*(.+)/))) { close(); out.push("<h3>" + inl(m[1]) + "</h3>"); }
+    else if ((m = l.match(/^>\s*(.+)/))) { close(); out.push('<p class="key">' + inl(m[1]) + "</p>"); }
+    else if ((m = l.match(/^[-•–]\s*(.+)/))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push("<li>" + inl(m[1]) + "</li>"); }
+    else if ((m = l.match(/^(\d+)\s*[.)\-]\s*(.+)/))) { if (list !== "ol") { close(); out.push('<ol start="' + (+m[1]) + '">'); list = "ol"; } out.push('<li value="' + (+m[1]) + '">' + inl(m[2]) + "</li>"); }
+    else if (isAr(l)) { close(); out.push('<p class="arb" lang="ar" dir="rtl">' + esc(l) + "</p>"); }
+    else { close(); out.push("<p>" + inl(l) + "</p>"); }
+  }
+  close(); return out.join("");
+}
+const bodyOf = t => t.replace(/^\uFEFF/, "").replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*\r?\n?/, "");
+
+const pattern = '<svg class="pat" aria-hidden="true"><defs><pattern id="pp" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="#C9A464" stroke-width="1.2"><rect x="12" y="12" width="32" height="32"/><rect x="12" y="12" width="32" height="32" transform="rotate(45 28 28)"/><circle cx="28" cy="28" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pp)"/></svg>';
+const all = () => lib ? lib.collections.flatMap((c, ci) => c.items.map(it => ({ ...it, c, ci, key: c.id + "/" + it.id }))) : [];
+const colorOf = ci => COLORS[ci % COLORS.length];
+const isNew = it => seen && !seen.includes(it.key) && !done[it.key];
+const fmtDate = d => { if (!d) return ""; const x = new Date(d + "T12:00:00"); return isNaN(x) ? d : x.toLocaleDateString("sw", { day: "numeric", month: "short", year: "numeric" }); };
+const label = it => it.number != null ? String(it.number) : (it.c.sort === "date" ? "۝" : "•");
+
+function toast(t) { const e = $("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", 2600); }
+
+async function load() {
+  try {
+    const r = await fetch("library.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error(r.status);
+    lib = await r.json();
+    store.set("lib", lib);
+  } catch (e) {
+    lib = store.get("lib", null);
+    if (!lib) { main.innerHTML = '<p class="loading">Imeshindwa kufungua maktaba. Angalia mtandao kisha jaribu tena.</p>'; return; }
+  }
+  if (!seen) { seen = all().map(i => i.key); store.set("seen", seen); } // first visit: nothing counts as new
+  route();
+}
+
+function header() {
+  return `<div class="top"><div class="brand"><i><img src="icon-192.png" alt=""></i><div>Sultana Library<small>${esc(GROUP)}${GROUP_AR ? " · " + '<span class="ar" lang="ar">' + esc(GROUP_AR) + "</span>" : ""}</small></div></div>
+  <button class="iconbtn" id="share" aria-label="Shiriki app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button></div>`;
+}
+function bindShare(title, url) {
+  const b = $("share"); if (!b) return;
+  b.onclick = async () => {
+    const u = url || location.href.split("#")[0];
+    try { if (navigator.share) { await navigator.share({ title, url: u }); return; } } catch (e) { if (e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(u); toast("Kiungo kimenakiliwa"); } catch (e) { toast(u); }
+  };
+}
+
+function home() {
+  const items = all(), last = store.get("last", null), lastIt = items.find(i => i.key === last);
+  const fresh = items.filter(isNew);
+  const next = lastIt || items[0];
+  const pct = n => { const c = n.c.items.length; const d = n.c.items.filter(i => done[n.c.id + "/" + i.id]).length; return c ? Math.round(d / c * 100) : 0; };
+  main.innerHTML = header() + `
+  <p class="hello">Assalamu alaykum</p><p>Muhtasari wa darsa zetu, mahali pamoja.</p>
+  ${next ? `<button class="hero" data-open="${esc(next.key)}">${pattern}
+    <span class="k">${lastIt ? "Endelea kusoma" : "Anza kusoma"}</span>
+    <b>${esc(next.title)}</b><span class="s">${esc(next.c.title)}${next.subtitle ? " · " + esc(next.subtitle) : ""}</span>
+    <span class="bar2"><i style="width:${pct(next)}%"></i></span>
+    <span class="go">Fungua →</span></button>` : ""}
+  ${fresh.length ? `<h2 class="h">Mpya <small>${fresh.length} hujasoma</small></h2><div class="list">${fresh.slice(0, 4).map(rowHtml).join("")}</div>` : ""}
+  <h2 class="h">Rafu ya vitabu <small>${lib.collections.length} sehemu</small></h2>
+  <div class="shelf">${lib.collections.map((c, ci) => {
+    const nNew = c.items.filter(i => isNew({ key: c.id + "/" + i.id })).length;
+    return `<button class="book" data-col="${esc(c.id)}" style="background:${colorOf(ci)}">${pattern}
+      <span class="cnt ${nNew ? "new" : ""}">${nNew ? nNew + " mpya" : c.items.length + (c.items.length === 1 ? " somo" : " masomo")}</span>
+      <span class="arT" lang="ar">${esc(c.arabic || "")}</span>
+      <span><b>${esc(c.title)}</b><small>${esc(c.author || "")}</small></span></button>`;
+  }).join("")}</div>`;
+  bind(); bindShare("Sultana Library");
+}
+
+function rowHtml(it) {
+  const d = done[it.key];
+  const sub = [it.c.sort === "date" ? fmtDate(it.date) : "", it.subtitle || it.preview].filter(Boolean).join(" · ");
+  return `<button class="row ${d ? "done" : ""}" data-open="${esc(it.key)}"><span class="n">${d ? "✓" : esc(label(it))}</span>
+    <span><b>${esc(it.title)}</b><small>${esc(sub)}</small></span>${isNew(it) ? '<span class="tag">Mpya</span>' : '<span class="chev">›</span>'}</button>`;
+}
+
+function collection(id) {
+  const ci = lib.collections.findIndex(c => c.id === id), c = lib.collections[ci];
+  if (!c) return go("");
+  const items = all().filter(i => i.c.id === id);
+  main.innerHTML = `<button class="back" data-go="">← Maktaba</button>
+  <div class="chead" style="background:${colorOf(ci)}">${pattern}<div style="position:relative"><div class="arT" lang="ar">${esc(c.arabic || "")}</div><h1>${esc(c.title)}</h1><p>${esc([c.author, c.description].filter(Boolean).join(" · "))}</p></div></div>
+  ${items.length ? `<div class="list">${items.map(rowHtml).join("")}</div>` : `<div class="empty">Bado hakuna somo hapa. Masomo mapya yataonekana hapa yakiwekwa, in shaa Allah.</div>`}`;
+  bind(); scrollTo(0, 0);
+}
+
+async function reader(key) {
+  const items = all(), it = items.find(i => i.key === key);
+  if (!it) return go("");
+  store.set("last", key);
+  if (!seen.includes(key)) { seen.push(key); store.set("seen", seen); }
+  const sibs = items.filter(i => i.c.id === it.c.id), k = sibs.indexOf(it), pv = sibs[k - 1], nx = sibs[k + 1];
+  main.innerHTML = `<div class="rbar"><button data-go="c/${esc(it.c.id)}" aria-label="Rudi">←</button><span class="t">${esc(it.title)}</span>
+    <button id="fm" aria-label="Punguza maandishi">A−</button><button id="fp" aria-label="Ongeza maandishi">A+</button>
+    <button id="share" aria-label="Shiriki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><i class="rprog" id="rp"></i></div>
+  <article><p class="kick">${esc(it.c.title)}${it.number != null ? " · Somo " + esc(it.number) : ""}${it.date ? " · " + esc(fmtDate(it.date)) : ""}</p><h1>${esc(it.title)}</h1>${it.subtitle ? `<p class="sub">${esc(it.subtitle)}</p>` : ""}<div id="body"><p class="loading">Inapakia…</p></div>
+  <button class="donebtn ${done[key] ? "on" : ""}" id="done">${done[key] ? "✓ Nimesoma" : "Weka alama: nimesoma"}</button>
+  <div class="pn"><button ${pv ? `data-open="${esc(pv.key)}"` : "disabled"}><small>← Iliyotangulia</small><b>${pv ? esc(pv.title) : ""}</b></button><button class="nx" ${nx ? `data-open="${esc(nx.key)}"` : "disabled"}><small>Inayofuata →</small><b>${nx ? esc(nx.title) : ""}</b></button></div></article>`;
+  bind(); scrollTo(0, 0);
+  $("fm").onclick = () => size(-1); $("fp").onclick = () => size(1);
+  $("done").onclick = () => { done[key] ? delete done[key] : (done[key] = 1); store.set("done", done); const b = $("done"); b.classList.toggle("on", !!done[key]); b.textContent = done[key] ? "✓ Nimesoma" : "Weka alama: nimesoma"; };
+  bindShare(it.title);
+  try {
+    let t = cache[it.file];
+    if (!t) { const r = await fetch(it.file, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); t = cache[it.file] = await r.text(); }
+    if (cur() !== "r/" + key) return;
+    $("body").innerHTML = render(bodyOf(t));
+  } catch (e) { if ($("body")) $("body").innerHTML = '<p class="loading">Somo hili halijapakuliwa bado. Fungua ukiwa na mtandao.</p>'; }
+  prog();
+}
+function size(d) { fs = Math.max(14, Math.min(28, fs + d * 2)); document.documentElement.style.setProperty("--fs", fs + "px"); store.set("fs", fs); }
+function prog() { const p = $("rp"); if (!p) return; const h = document.documentElement.scrollHeight - innerHeight; p.style.width = (h > 0 ? Math.min(1, scrollY / h) : 1) * 100 + "%"; }
+addEventListener("scroll", prog, { passive: true });
+
+async function search(q = "") {
+  main.innerHTML = header() + `<h2 class="h" style="margin-top:6px">Tafuta</h2>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Mfano: dua, yakini, Yunus…" value="${esc(q)}" autocomplete="off"></label><div id="res"></div>`;
+  bindShare("Sultana Library");
+  const inp = $("q"); inp.focus();
+  const items = all();
+  // fetch all texts once (small files) so search covers the full summaries
+  await Promise.all(items.map(async it => { if (!cache[it.file]) try { const r = await fetch(it.file); if (r.ok) cache[it.file] = await r.text(); } catch (e) {} }));
+  const run = () => {
+    const s = inp.value.trim().toLowerCase(), res = $("res"); if (!res) return;
+    if (s.length < 2) { res.innerHTML = '<p class="note">Andika angalau herufi 2.</p>'; return; }
+    const hits = items.map(it => { const body = bodyOf(cache[it.file] || ""); const hay = (it.title + " " + it.subtitle + " " + body).replace(/^\s*(#+|>|[-•–])\s*/gm, "").replace(/\*/g, ""); const i = hay.toLowerCase().indexOf(s); return i < 0 ? null : { it, snip: hay.slice(Math.max(0, i - 50), i + s.length + 70).replace(/\s+/g, " ") }; }).filter(Boolean);
+    res.innerHTML = hits.length ? '<div class="list">' + hits.map(({ it, snip }) => {
+      const e = esc(snip), re = new RegExp(esc(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig");
+      return `<button class="row" data-open="${esc(it.key)}"><span class="n">${esc(label(it))}</span><span><b>${esc(it.title)}</b><small><strong>${esc(it.c.title)}</strong> · …${e.replace(re, m => "<mark>" + m + "</mark>")}…</small></span><span class="chev">›</span></button>`;
+    }).join("") + "</div>" : '<p class="note">Hakuna kilichopatikana.</p>';
+    bind();
+  };
+  inp.oninput = run; run();
+}
+
+function settings() {
+  const t = store.get("theme", "auto");
+  main.innerHTML = header() + `<h2 class="h" style="margin-top:6px">Mipangilio</h2>
+  <div class="set">
+    <div><span>Mwonekano</span><span class="seg" id="th">${[["auto", "Kawaida"], ["light", "Mchana"], ["dark", "Usiku"]].map(([v, l]) => `<button data-v="${v}" class="${t === v ? "on" : ""}">${l}</button>`).join("")}</span></div>
+    <div><span>Ukubwa wa maandishi</span><span class="seg"><button id="fm">A−</button><button class="on" id="fsv">${fs}</button><button id="fp">A+</button></span></div>
+    <div><span>Weka app kwenye simu</span><button class="seg" id="inst" style="padding:7px 12px;font-weight:600">Weka</button></div>
+  </div>
+  <p class="note">Masomo mapya huongezwa na walimu wa darsa. Yanakufikia moja kwa moja kila unapofungua app ukiwa na mtandao, na yaliyokwisha funguliwa yanabaki hata bila mtandao.<br>Imesasishwa: ${esc(lib.updated ? new Date(lib.updated).toLocaleDateString("sw", { day: "numeric", month: "long", year: "numeric" }) : "")}</p>`;
+  bindShare("Sultana Library");
+  $("th").onclick = e => { const v = e.target.dataset.v; if (!v) return; store.set("theme", v); applyTheme(v); settings(); };
+  $("fm").onclick = () => { size(-1); $("fsv").textContent = fs; };
+  $("fp").onclick = () => { size(1); $("fsv").textContent = fs; };
+  $("inst").onclick = async () => {
+    if (installEvt) { installEvt.prompt(); installEvt = null; return; }
+    toast(matchMedia("(display-mode: standalone)").matches ? "App tayari imewekwa" : "Fungua menyu ya kivinjari (⋮) kisha 'Add to Home screen'");
+  };
+}
+let installEvt = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+
+function bind() {
+  main.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("r/" + b.dataset.open));
+  main.querySelectorAll("[data-col]").forEach(b => b.onclick = () => go("c/" + b.dataset.col));
+  main.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+}
+const cur = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+function go(p) { const h = p ? "#/" + p : "#"; if (location.hash === h || (!p && !location.hash)) route(); else location.hash = h; }
+function route() {
+  if (!lib) return;
+  const p = cur();
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", (b.dataset.go || "") === (p.startsWith("search") ? "search" : p.startsWith("settings") ? "settings" : "")));
+  if (p.startsWith("r/")) reader(p.slice(2));
+  else if (p.startsWith("c/")) collection(p.slice(2));
+  else if (p === "search") search();
+  else if (p === "settings") settings();
+  else home();
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => go(b.dataset.go));
+addEventListener("hashchange", route);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  let reloaded = false; const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !reloaded) { reloaded = true; if (!cur().startsWith("r/")) location.reload(); } });
+}
+load();
+}
+</script>
+</body>
+</html>
